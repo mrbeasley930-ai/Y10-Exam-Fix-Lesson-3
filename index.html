@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Year 10 Latin · Lesson 3 · Making Words Agree</title>
+<style>
+  :root{--navy:#1F3864;--blue:#2E75B6;--verb:#C00000;--subj:#0070C0;--obj:#00A14B;
+    --gold:#C9A227;--notebg:#FFFDF3;--line:#d9d9d9;--grey:#f4f6f9;--green:#548235;--amber:#BF8F00;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#1a1a1a;background:#eef2f7;line-height:1.5}
+  .wrap{max-width:920px;margin:0 auto;padding:0 18px 90px}
+  header{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+  .hbar{max-width:920px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .hbar h1{font-size:18px;margin:0;font-weight:700;flex:1;min-width:200px}
+  .hbar h1 small{display:block;font-weight:400;font-size:12px;opacity:.85;letter-spacing:.5px}
+  .scorepill{background:#fff;color:var(--navy);border-radius:999px;padding:6px 14px;font-weight:800;font-size:15px;white-space:nowrap}
+  .save{font-size:12px;opacity:.9}
+  .namebar{background:#16294a;color:#fff}
+  .namebar .inner{max-width:920px;margin:0 auto;padding:8px 18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .namebar input{border:none;border-radius:6px;padding:6px 10px;font-size:14px;min-width:160px}
+  h2.part{color:var(--navy);border-bottom:3px solid var(--blue);padding-bottom:6px;margin:34px 0 10px;font-size:24px}
+  h3{color:var(--blue);margin:20px 0 8px;font-size:18px}
+  p{margin:8px 0}
+  .v{color:var(--verb);font-weight:700}.s{color:var(--subj);font-weight:700}.o{color:var(--obj);font-weight:700}
+  .muted{color:#667;font-size:13px}
+  .gloss{color:#7a8190;font-style:italic;font-size:13px;margin-left:4px}
+  .card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px 18px;margin:14px 0;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  .keybar{display:flex;gap:18px;flex-wrap:wrap;font-weight:700;font-size:14px;background:var(--grey);border-radius:10px;padding:10px 14px;margin:10px 0}
+  /* badges */
+  .badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.4px;border-radius:6px;padding:2px 9px;vertical-align:middle;margin-left:8px}
+  .b-core{background:#d8e6f6;color:#1f3864}.b-plus{background:#e7e2f3;color:#5b3f97}
+  .b-supp{background:#fde9cf;color:#8a5a00}.b-chal{background:#dff0e0;color:#2c6b35}.b-tom{background:#fbe1e1;color:#8a1f1f}
+  /* paths */
+  .paths{display:flex;gap:12px;flex-wrap:wrap}
+  .paths a{flex:1;min-width:210px;text-decoration:none;color:inherit;border:2px solid #d6deea;border-radius:12px;padding:12px 14px;display:block;background:#fbfcfe}
+  .paths a:hover{border-color:var(--blue)}
+  .paths b{display:block;color:var(--navy);margin-bottom:3px}
+  /* notes */
+  .note{background:var(--notebg);border:1px solid var(--gold);border-left:7px solid var(--gold);border-radius:10px;padding:14px 18px;margin:14px 0;
+        font-family:"Segoe Print","Bradley Hand","Comic Sans MS",cursive;font-size:17px;line-height:1.7}
+  .note .tag{display:inline-block;background:var(--gold);color:#3a2e00;font-weight:700;border-radius:6px;padding:2px 10px;margin-bottom:8px;
+        font-family:-apple-system,Segoe UI,Arial,sans-serif;font-size:12px;letter-spacing:.5px}
+  .note .done{float:right;font-family:-apple-system,Segoe UI,Arial,sans-serif;font-size:12px;color:#3a2e00}
+  .note .nh{font-weight:700;margin:6px 0 10px;font-size:18px}
+  .note .cap{font-family:-apple-system,Segoe UI,Arial,sans-serif;font-size:12px;color:#8a6d1a;margin:2px 0 8px}
+  .note table.end,.note table.tenses{border-collapse:collapse;width:auto;margin:4px 0}
+  .note table.end td,.note table.tenses td{border:1px solid #e3cf86;padding:7px 16px;font-family:inherit;font-size:17px;background:#fffdf3;vertical-align:top;line-height:1.5}
+  .note table.end td.h,.note table.tenses td.h{font-weight:700;background:#f6ecca}
+  table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:middle}
+  th{background:var(--blue);color:#fff;font-weight:700}
+  tr:nth-child(even) td{background:#fafbfd}
+  /* questions */
+  .q{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed #e6e6e6;flex-wrap:wrap}
+  .q .num{font-weight:800;color:var(--navy);min-width:30px}
+  .q .stem{flex:1;min-width:170px}
+  .q input.ans,.q input.dirtin{border:1px solid #c5ccd6;border-radius:7px;padding:6px 9px;font-size:15px;min-width:150px}
+  .q select.ans{border:1px solid #c5ccd6;border-radius:7px;padding:6px 9px;font-size:15px}
+  .q .model{display:none;font-weight:700;color:var(--verb)}
+  .q.revealed .model{display:inline}
+  .q .why{display:none;font-size:13px;color:#5b6470;font-style:italic;margin-top:3px}
+  .q.revealed .why{display:block}
+  .q .dirt{margin-top:6px;font-size:14px}
+  .q .mark{display:none;gap:4px}
+  .q.revealed .mark{display:inline-flex}
+  .mark button{border:1px solid #c5ccd6;background:#fff;border-radius:6px;width:30px;height:30px;font-size:15px;cursor:pointer}
+  .mark button.tick.on{background:#e2efda;border-color:var(--green);color:var(--green)}
+  .mark button.cross.on{background:#fbe4e4;border-color:var(--verb);color:var(--verb)}
+  .verdict{font-weight:800;font-size:18px}.verdict.y{color:var(--green)}.verdict.n{color:var(--verb)}
+  .q.ok input.ans,.q.ok select.ans{border-color:var(--green);background:#f3faf0}
+  .q.no input.ans,.q.no select.ans{border-color:var(--verb);background:#fdf3f3}
+  .ans.need{border-color:var(--verb)!important;background:#fff6f6!important}
+  .q .ans:disabled{opacity:1;-webkit-text-fill-color:#1a1a1a;color:#1a1a1a;cursor:default}
+  .q.ok input.ans:disabled,.q.ok select.ans:disabled{background:#f3faf0;border-color:var(--green)}
+  .q.no input.ans:disabled,.q.no select.ans:disabled{background:#fdf3f3;border-color:var(--verb)}
+  button.act.locked{opacity:.55;cursor:default;background:#7d8aa0}
+  .secbtns{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0;align-items:center}
+  button.act{background:var(--blue);color:#fff;border:none;border-radius:8px;padding:9px 16px;font-size:14px;font-weight:700;cursor:pointer}
+  .sectotal{font-weight:800;color:var(--navy)}
+  .stopcheck{background:var(--grey);border-left:6px solid var(--gold);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:14px}
+  .target{background:#eaf3ec;border:1px solid #b9d8bf;border-radius:8px;padding:8px 12px;font-size:14px;margin:8px 0}
+  details.vocab{margin:8px 0;border:1px dashed #c5ccd6;border-radius:8px;padding:6px 12px;background:#fafbfd}
+  details.vocab summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:14px}
+  details.vocab .vlist{font-size:14px;columns:2;margin-top:6px}
+  .rag{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}
+  .rag label{flex:1;min-width:200px;border:2px solid #ccc;border-radius:10px;padding:12px;cursor:pointer;text-align:center;font-weight:600}
+  .rag input{display:none}.rag .r{border-color:#e0a0a0}.rag .a{border-color:#e0c878}.rag .g{border-color:#a6c98e}
+  .rag label.sel.r{background:#fbe4e4;border-color:var(--verb)}.rag label.sel.a{background:#fff2cc;border-color:var(--amber)}.rag label.sel.g{background:#e2efda;border-color:var(--green)}
+  textarea{width:100%;border:1px solid #c5ccd6;border-radius:8px;padding:10px;font-size:15px;font-family:inherit;min-height:70px}
+  .toolbar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #dfe5ee;box-shadow:0 -2px 8px rgba(0,0,0,.08);z-index:60}
+  .toolbar .inner{max-width:920px;margin:0 auto;padding:10px 18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .toolbar .grow{flex:1}
+  .toolbar button{border-radius:8px;padding:9px 14px;font-size:14px;font-weight:700;cursor:pointer;border:1.5px solid var(--navy);background:#fff;color:var(--navy)}
+  .toolbar button.primary{background:var(--navy);color:#fff}
+  /* readability + ready flag */
+  body.plain .note{font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;font-size:15px;line-height:1.6}
+  body.big{font-size:18px}
+  body.big .note{font-size:19px}
+  body.big .q input.ans,body.big .q select.ans{font-size:17px}
+  .readybadge{display:inline-block;font-weight:800;font-size:13px;border-radius:999px;padding:4px 12px;margin-left:8px}
+  .readybadge.no{background:#fdecea;color:#a3341f}.readybadge.yes{background:#e2efda;color:#2c6b35}
+  @media print{header,.toolbar,.namebar,.secbtns,.save,.paths{display:none!important}
+    .q .model,.q .why{display:inline!important}.q .mark{display:none!important}body{background:#fff}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hbar">
+    <h1>Making Words Agree <small>YEAR 10 LATIN · INTERVENTION · LESSON 3</small></h1>
+    <div class="scorepill" id="scorepill">Core 0 / 0</div>
+    <div class="save" id="savestatus">saved ✓</div>
+  </div>
+  <div class="namebar"><div class="inner">
+    <span>Name:</span><input id="pupilName" placeholder="type your name">
+    <span style="margin-left:auto" class="save">Your work saves automatically on this computer.</span>
+  </div></div>
+</header>
+
+<div class="wrap">
+
+  <div class="card">
+    <p><b>How this lesson works.</b> Work on your own, in order. Do the <b>Copy this into your book</b> notes by hand. Answer a whole part, then press <b>Check</b>: <b>the computer marks every answer for you</b> &mdash; right answers turn <span style="color:#548235;font-weight:700">green</span> and wrong ones turn <span class="v">red</span>, each with a note on <i>why</i>. You cannot change the mark. <b>Checking locks that part &mdash; you only get one attempt</b>, so work carefully. Then read the correct answer shown and <b>copy every correction into your exercise book</b>. <span class="muted">English can sometimes be worded more than one way; if yours was marked red but you are sure it means the same, still copy the version shown so your book has the model.</span></p>
+    <div class="keybar"><span>This lesson:</span><span class="s">blue = nominative pair (subject)</span><span class="o">green = accusative pair (object)</span><span>an adjective wears its noun&rsquo;s case, number &amp; gender.</span></div>
+    <h3 style="margin-bottom:6px">Choose where to start</h3>
+    <div class="paths">
+      <a href="#foundations"><b>Find agreement tricky?</b>Start with the <b>Foundations booster</b>, then do the Core parts (A, B, C) and Prove It.</a>
+      <a href="#secA"><b>Feeling okay?</b>Do all the <b>Core</b> parts and the <b>More practice</b> parts.</a>
+      <a href="#challenge"><b>Confident / fast?</b>Do the Core quickly, then the <b>Challenge</b> sentences at the end.</a>
+    </div>
+    <p class="muted" style="margin-top:8px">Your headline score counts the <b>Core</b> essentials (parts A, B, C and Prove It). More practice and Challenge are extra &mdash; do as many as you can.</p>
+  </div>
+
+  <!-- RECAP of Lesson 2 -->
+  <h2 class="part">First &mdash; a quick recap of Lesson 2 (cases) <span class="badge b-tom">2 min</span></h2>
+  <div class="card">
+    <p>Agreement starts with knowing a noun&rsquo;s case and number, so warm that up first. Give the <b>case and number</b> of each noun. <span class="muted">(This does not count towards your agreement score &mdash; it just keeps Lesson 2 warm. ★ = the ending does more than one job, so any valid answer is accepted.)</span></p>
+    <div class="qlist" id="secRC"></div>
+    <div class="secbtns"><button class="act" data-check="secRC">Check recap</button><span class="sectotal" data-tot="secRC"></span></div>
+  </div>
+
+  <!-- PART 1 KNOW IT -->
+  <h2 class="part">Part 1 · Know It &mdash; how an adjective agrees</h2>
+  <p>An <b>adjective</b> describes a noun (<i>good, big, brave, sad</i>). In Latin it must <b>agree</b> with its noun &mdash; it copies the noun&rsquo;s <b>case</b>, <b>number</b> and <b>gender</b>. Crucially, agreeing does <i>not</i> mean it has to <b>rhyme</b>: the two words can look quite different and still agree.</p>
+
+  <div class="note">
+    <span class="tag">✍ COPY THIS INTO YOUR BOOK</span>
+    <label class="done"><input type="checkbox" data-copy="c1"> done</label>
+    <div class="nh">THE AGREEMENT RULE &mdash; C.N.G.</div>
+    <div>An adjective copies its noun&rsquo;s <b>C</b>ase, <b>N</b>umber and <b>G</b>ender.<br>It does <b>NOT</b> have to have the same <i>ending</i> / spelling.</div>
+    <div class="cap">Same adjective (&lsquo;good&rsquo; = bonus), three genders &mdash; read across:</div>
+    <table class="end">
+      <tr><td class="h">gender</td><td class="h">noun</td><td class="h">+ &lsquo;good&rsquo;</td></tr>
+      <tr><td class="h">masculine</td><td><span class="s">dominus</span> (master)</td><td><span class="s">dominus bonus</span></td></tr>
+      <tr><td class="h">feminine</td><td><span class="s">puella</span> (girl)</td><td><span class="s">puella bona</span></td></tr>
+      <tr><td class="h">neuter</td><td><span class="s">bellum</span> (war)</td><td><span class="s">bellum bonum</span></td></tr>
+    </table>
+  </div>
+
+  <div class="note">
+    <span class="tag">✍ COPY THIS INTO YOUR BOOK</span>
+    <label class="done"><input type="checkbox" data-copy="c2"> done</label>
+    <div class="nh">THE TWO ADJECTIVE FAMILIES</div>
+    <table class="end">
+      <tr><td class="h">family</td><td class="h">dictionary form</td><td class="h">behaves like</td></tr>
+      <tr><td class="h">2-1-2</td><td>bonus, bona, bonum<br>(magnus, longus, novus, laetus)</td><td>dominus / puella / bellum<br>(it changes m / f / n)</td></tr>
+      <tr><td class="h">3rd&nbsp;decl.</td><td>fortis, forte<br>(tristis, ferox, ingens)</td><td>a 3rd-declension noun (miles)<br>ONE form for m &amp; f</td></tr>
+    </table>
+    <div class="cap">3rd-declension adjective endings to know:</div>
+    <table class="end">
+      <tr><td class="h"></td><td class="h">m / f sg</td><td class="h">neuter sg</td><td class="h">m / f pl</td><td class="h">neuter pl</td></tr>
+      <tr><td class="h">nom</td><td>fortis</td><td>forte</td><td>fortes</td><td>fortia</td></tr>
+      <tr><td class="h">acc</td><td>fortem</td><td>forte</td><td>fortes</td><td>fortia</td></tr>
+    </table>
+  </div>
+
+  <div class="note">
+    <span class="tag">✍ COPY THIS INTO YOUR BOOK</span>
+    <label class="done"><input type="checkbox" data-copy="c3"> done</label>
+    <div class="nh">TWO TRAPS &mdash; this is where the marks were lost</div>
+    <div><b>Trap 1 &mdash; they don&rsquo;t rhyme.</b> A <b>3rd-declension adjective</b> (fortis, tristis, ferox, ingens) on a 1st/2nd-decl noun looks mismatched but still agrees:<br>
+      <span class="s">puer fortis</span> (brave boy), <span class="s">mons ingens</span> (huge mountain), <span class="s">civis tristis</span> (sad citizen). <b>Same case, number, gender &mdash; different ending.</b></div>
+    <div style="margin-top:8px"><b>Trap 2 &mdash; neuter plural ends -a.</b> <span class="s">pericula</span> = danger<b>s</b> (plural!), <span class="s">templa</span> = temple<b>s</b>, <span class="s">consilia</span> = plan<b>s</b>. Do <b>not</b> read this -a as a feminine singular like <i>puella</i>. So <span class="s">magna pericula</span> = &lsquo;great danger<b>s</b>&rsquo;.</div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">See it work &mdash; agreeing but not rhyming</h3>
+    <p style="font-size:18px"><span class="s">mons ingens</span> &nbsp;=&nbsp; a huge mountain.</p>
+    <p class="muted"><i>mons</i> is masculine, nominative singular. <i>ingens</i> is a 3rd-decl adjective in its masculine nominative singular form. Different endings (<b>-s</b> vs <b>-ens</b>), but the <b>same</b> case, number and gender &mdash; so they agree.</p>
+    <p style="font-size:18px"><span class="o">consilium novum</span> &nbsp;=&nbsp; a new plan.</p>
+    <p class="muted"><i>consilium</i> is <b>neuter</b> singular &rarr; the 2-1-2 adjective takes its neuter form <i>novum</i> (not <i>novus</i> / <i>nova</i>).</p>
+  </div>
+
+  <!-- PART 2 WATCH IT -->
+  <h2 class="part">Part 2 · Watch It &mdash; worked examples</h2>
+  <p>Follow the thinking every time: <b>find the noun&rsquo;s case, number &amp; gender &rarr; put the adjective in the SAME &rarr; then translate.</b></p>
+  <table>
+    <tr><th style="width:170px">Phrase</th><th>How to decode it</th></tr>
+    <tr><td><span class="s">puer fortis</span></td><td><i>puer</i> = masc, nom sg. <i>fortis</i> is a 3rd-decl adj &mdash; its masc nom sg is <i>fortis</i>. Agrees (different ending, same C.N.G.) &rarr; &lsquo;a <b>brave boy</b>&rsquo;.</td></tr>
+    <tr><td><span class="s">magna pericula</span></td><td><i>pericula</i> = <b>neuter PLURAL</b> (the -a gives it away). So &lsquo;great <b>dangers</b>&rsquo;, not &lsquo;a great danger&rsquo;. <i>magnus</i> takes its neuter plural form <i>magna</i>. &rarr; &lsquo;great dangers&rsquo;.</td></tr>
+    <tr><td><span class="o">civem tristem</span></td><td><i>civem</i> = acc sg (the <b>-m</b>). <i>tristis</i> (3rd-decl) in the acc sg is <i>tristem</i>. They match &rarr; &lsquo;the <b>sad citizen</b>&rsquo; (as the object).</td></tr>
+  </table>
+
+  <div class="card" style="border:2px solid var(--navy)">
+    <h3 style="margin-top:0">Watch It &mdash; now inside a sentence</h3>
+    <p>In a real sentence the pairs are spread out. Find each <b>noun</b>, then the adjective that goes with it, and check they share case, number &amp; gender before you translate.</p>
+    <p style="font-size:18px"><span class="s">milites fortes</span> <span class="o">hostes feroces</span> <span class="v">superaverunt</span>.</p>
+    <p class="muted">Step 1 &mdash; verb: <span class="v">superaverunt</span> = &lsquo;overcame&rsquo;. Step 2 &mdash; who? <span class="s">milites fortes</span>: both nominative plural &rarr; subject = &lsquo;the brave soldiers&rsquo;. Step 3 &mdash; whom? <span class="o">hostes feroces</span>: both accusative plural &rarr; object = &lsquo;the fierce enemy&rsquo;. <br><b>&rarr; The brave soldiers overcame the fierce enemy.</b> Notice <i>fortes</i> and <i>feroces</i> are 3rd-decl adjectives &mdash; they don&rsquo;t rhyme with their nouns but they agree.</p>
+  </div>
+
+  <!-- FOUNDATIONS (support) -->
+  <h2 class="part" id="foundations">Foundations booster <span class="badge b-supp">START HERE IF UNSURE</span></h2>
+  <div class="card">
+    <p>Gentle warm-up. The noun&rsquo;s gender, case and number are told to you &mdash; just choose the matching adjective from the three offered. Meanings are given.</p>
+    <div class="qlist" id="secFND"></div>
+    <div class="secbtns"><button class="act" data-check="secFND">Check Foundations</button><span class="sectotal" data-tot="secFND"></span></div>
+    <div class="stopcheck">Got these? Good &mdash; now go to <b>Part 3, Part A</b>. There you choose the form yourself from the noun&rsquo;s ending.</div>
+  </div>
+
+  <!-- PART 3 TRY IT -->
+  <h2 class="part">Part 3 · Try It</h2>
+
+  <div class="card" id="secA"><h3 style="margin-top:0">A. Match the adjective <span class="badge b-core">CORE · everyone</span> <span class="muted">(8)</span></h3>
+    <p>The noun and its gender/case/number are given. Choose the adjective form that <b>agrees</b> from the three offered.</p>
+    <div class="qlist"></div>
+    <div class="secbtns"><button class="act" data-check="secA">Check A</button><span class="sectotal" data-tot="secA"></span></div>
+    <div class="stopcheck">Once you press <b>Check</b> this part locks. Copy each correction into your exercise book and, beside it, write <b>why</b> that form agrees (its case, number and gender). Doing the corrections is what moves your score up next time.</div>
+  </div>
+
+  <div class="card" id="secB"><h3 style="margin-top:0">B. Translate &mdash; the look-alike pairs <span class="badge b-core">CORE · everyone</span> <span class="muted">(4)</span></h3>
+    <p>Here the noun and adjective happen to share an ending, so they look matched. Translate the phrase &mdash; but stay alert: a shared <b>-a</b> can be a <b>neuter plural</b> (&lsquo;dangers&rsquo;), not a feminine singular.</p>
+    <details class="vocab"><summary>Word meanings &mdash; open only if you&rsquo;re stuck</summary>
+      <div class="vlist">femina (f) = woman · bonus = good · multus = many · templum (n) = temple · bellum (n) = war · saevus = savage/cruel · servus (m) = slave · malus = bad/wicked</div></details>
+    <div class="qlist"></div>
+    <div class="secbtns"><button class="act" data-check="secB">Check B</button><span class="sectotal" data-tot="secB"></span></div>
+  </div>
+
+  <div class="card" id="secC"><h3 style="margin-top:0">C. Translate &mdash; the non-rhyming pairs <span class="badge b-core">CORE · everyone</span> <span class="muted">(4)</span></h3>
+    <p>Now the two words look different but <b>still agree</b>. This is exactly where the exam marks were lost &mdash; trust the rule, not the look.</p>
+    <details class="vocab"><summary>Word meanings &mdash; open only if you&rsquo;re stuck</summary>
+      <div class="vlist">rex (m) = king · fortis = brave/strong · mater (f) = mother · tristis = sad · flumen (n) = river · ingens = huge · urbs (f) = city · novus = new</div></details>
+    <div class="qlist"></div>
+    <div class="secbtns"><button class="act" data-check="secC">Check C</button><span class="sectotal" data-tot="secC"></span></div>
+    <div class="stopcheck">The trap: <i>rex fortis</i>, <i>flumen ingens</i> &mdash; different endings, same job. A 3rd-decl adjective will not rhyme with a 1st/2nd-decl noun, but it agrees all the same.</div>
+  </div>
+
+  <div class="card" id="secAS" style="border:2px solid var(--navy)"><h3 style="margin-top:0">AS. Choose the form that agrees &mdash; in a sentence <span class="badge b-core">CORE · everyone</span> <span class="muted">(6)</span></h3>
+    <p>Now agree the adjective <b>inside a sentence</b>. The noun it describes is named for you, with its gender, case &amp; number. Pick the form that agrees. <b>Watch the accusative ones</b> &mdash; the adjective must copy the case, not just sit next to the noun.</p>
+    <div class="qlist"></div>
+    <div class="secbtns"><button class="act" data-check="secAS">Check AS</button><span class="sectotal" data-tot="secAS"></span></div>
+    <div class="stopcheck">This is auto-marked and locks on one attempt. Copy each correction into your exercise book with the reason (case + number + gender it had to copy).</div>
+  </div>
+
+  <div class="card" id="secSF" style="border:2px solid var(--navy)"><h3 style="margin-top:0">Spot &amp; fix the error <span class="badge b-plus">MORE PRACTICE</span> <span class="muted">(5)</span></h3>
+    <p>In each phrase the adjective has been left in the <b>wrong</b> form &mdash; it does not agree. Write the <b>corrected adjective</b> only.</p>
+    <details class="vocab"><summary>Word meanings &mdash; open only if you&rsquo;re stuck</summary>
+      <div class="vlist">puella = girl (f) · bonus = good · bellum = war (n) · longus = long · miles = soldier (m) · fortis = brave · periculum = danger (n) · magnus = great · dominus = master (m) · saevus = savage</div></details>
+    <div class="qlist"></div>
+    <div class="secbtns"><button class="act" data-check="secSF">Check &amp; fix</button><span class="sectotal" data-tot="secSF"></span></div>
+    <div class="stopcheck">Ask each time: what is the noun&rsquo;s gender, case and number? Then force the adjective into the same. <b>-a</b> can be feminine singular <i>or</i> neuter plural &mdash; the noun decides.</div>
+  </div>
+
+  <div class="card" id="secMA"><h3 style="margin-top:0">Make it agree <span class="badge b-plus">MORE PRACTICE</span> <span class="muted">(6)</span></h3>
+    <p>You are given a noun (with its gender, case &amp; number) and an adjective in its <b>dictionary form</b>. Write the form of the adjective that agrees.</p>
+    <div class="qlist"></div>
+    <div class="secbtns"><button class="act" data-check="secMA">Check</button><span class="sectotal" data-tot="secMA"></span></div>
+  </div>
+
+  <div class="card" id="secGD"><h3 style="margin-top:0">Gender detective <span class="badge b-plus">MORE PRACTICE</span> <span class="muted">(8)</span></h3>
+    <p>Agreement needs the noun&rsquo;s <b>gender</b>. Give the gender of each noun.</p>
+    <div class="qlist"></div>
+    <div class="secbtns"><button class="act" data-check="secGD">Check</button><span class="sectotal" data-tot="secGD"></span></div>
+    <div class="stopcheck">Quick tells: <b>-us</b> nouns are usually masculine, <b>-a</b> nouns usually feminine, <b>-um</b> nouns neuter. 3rd-decl nouns vary &mdash; learn each one&rsquo;s gender.</div>
+  </div>
+
+  <!-- PART 4 PROVE IT -->
+  <h2 class="part">Part 4 · Prove It &mdash; the real exam questions</h2>
+  <p>These are Section <b>A3.1&ndash;A3.8</b> from your Summer Examination, re-set. No notes &mdash; then check.</p>
+  <div class="target"><b>Target:</b> <b>6 / 8 or better</b>, and you must get at least <b>two of the four non-rhyming</b> phrases (5&ndash;8) right. That is what we are aiming for.</div>
+  <div class="card" id="secP"><h3 style="margin-top:0">A3. Translate the noun + adjective phrase <span class="badge b-core">CORE · exam</span> <span class="muted">(8)</span></h3>
+    <details class="vocab"><summary>Word meanings &mdash; open only if you&rsquo;re stuck</summary>
+      <div class="vlist">femina (f) = woman · laetus = happy · periculum (n) = danger · magnus = great · bellum (n) = war · longus = long · miles (m) = soldier · ferox = fierce · puer (m) = boy · fortis = brave · civis (m/f) = citizen · tristis = sad · mons (m) = mountain · ingens = huge · consilium (n) = plan · novus = new</div></details>
+    <div class="qlist"></div>
+    <div class="secbtns"><button class="act" data-check="secP">Check A3</button><span class="sectotal" data-tot="secP"></span></div>
+  </div>
+
+  <div class="card" id="secEX"><h3 style="margin-top:0">Extra exam-style set <span class="badge b-plus">MORE PRACTICE</span> <span class="muted">(8)</span></h3>
+    <p>Same task &mdash; translate the phrase, making the adjective agree. A few stretch forms here (neuter plural <b>-ia</b>).</p>
+    <details class="vocab"><summary>Word meanings &mdash; open only if you&rsquo;re stuck</summary>
+      <div class="vlist">leo (m) = lion · ferox = fierce · femina (f) = woman · tristis = sad · templum (n) = temple · novus = new · bellum (n) = war · longus = long · civis (m/f) = citizen · fortis = brave · periculum (n) = danger · ingens = huge · miles (m) = soldier · bonus = good · urbs (f) = city · pulcher = beautiful</div></details>
+    <div class="qlist"></div>
+    <div class="secbtns"><button class="act" data-check="secEX">Check Extra</button><span class="sectotal" data-tot="secEX"></span></div>
+  </div>
+
+  <!-- CHALLENGE (stretch) -->
+  <h2 class="part" id="challenge">Challenge sentences <span class="badge b-chal">CHALLENGE</span></h2>
+  <div class="card">
+    <p>Now the agreeing pairs are inside whole sentences. Find each noun + adjective pair, make sure you have read the number right (watch the neuter plurals), then translate fully.</p>
+    <details class="vocab"><summary>Word meanings &mdash; open only if you&rsquo;re stuck</summary>
+      <div class="vlist">puella (f) = girl · laetus = happy · hortus (m) = garden · magnus = big · cantabat = was singing · miles (m) = soldier · fortis = brave · mons (m) = mountain · ingens = huge · ascenderunt = climbed · periculum (n) = danger · nauta (m) = sailor · bonus = good · terrebant = were frightening · rex (m) = king · saevus = savage · consilium (n) = plan · novus = new · habebat = had</div></details>
+    <div class="qlist" id="secCH"></div>
+    <div class="secbtns"><button class="act" data-check="secCH">Check Challenge</button><span class="sectotal" data-tot="secCH"></span></div>
+  </div>
+
+  <!-- PART 5 CHECK IT -->
+  <h2 class="part">Part 5 · Check It</h2>
+  <div class="card">
+    <p><b>How confident are you now at making an adjective agree &mdash; even when it doesn&rsquo;t rhyme?</b> Tap one.</p>
+    <div class="rag" id="rag">
+      <label class="r" data-rag="R"><input type="radio" name="rag" value="R">RED<br><span class="muted">I still match by how the words look</span></label>
+      <label class="a" data-rag="A"><input type="radio" name="rag" value="A">AMBER<br><span class="muted">Rhyming pairs fine; 3rd-decl / neuter slip</span></label>
+      <label class="g" data-rag="G"><input type="radio" name="rag" value="G">GREEN<br><span class="muted">I can agree any adjective by case, number &amp; gender</span></label>
+    </div>
+    <p style="margin-top:14px"><b>One thing I will revise before Lesson 4:</b></p>
+    <textarea id="reflect" placeholder="write here…"></textarea>
+    <div class="note" style="margin-top:16px">
+      <span class="tag">✍ COPY THIS INTO YOUR BOOK</span>
+      <div><b>MY TAKEAWAY</b></div>
+      <div>An adjective copies its noun&rsquo;s <b>Case, Number and Gender</b> &mdash; not its ending. Agreeing is not the same as rhyming.</div>
+      <div><b>3rd-decl adjectives</b> (fortis, ingens) don&rsquo;t rhyme but still agree. <b>Neuter plural ends -a</b> (pericula = danger<b>s</b>).</div>
+    </div>
+  </div>
+
+  <!-- RETRIEVAL (tomorrow) -->
+  <h2 class="part">Come back tomorrow <span class="badge b-tom">DAY 2 · 5 min</span></h2>
+  <div class="card">
+    <p><b>Best done the day after the lesson.</b> Re-open this file tomorrow and do this quick recall &mdash; spacing it out is what makes it stick. Translate each phrase.</p>
+    <details class="vocab"><summary>Word meanings &mdash; open only if you&rsquo;re stuck</summary>
+      <div class="vlist">mons (m) = mountain · ingens = huge · periculum (n) = danger · magnus = great · civis (m/f) = citizen · tristis = sad · bellum (n) = war · longus = long · miles (m) = soldier · ferox = fierce · puer (m) = boy · fortis = brave</div></details>
+    <div class="qlist" id="secR"></div>
+    <div class="secbtns"><button class="act" data-check="secR">Check recall</button><span class="sectotal" data-tot="secR"></span> <span class="muted" id="rdate"></span></div>
+  </div>
+</div>
+
+<div class="toolbar"><div class="inner">
+  <span class="sectotal" id="grandtotal">Core 0 / 0</span>
+  <span class="readybadge no" id="ready">keep going</span>
+  <span class="grow"></span>
+  <button onclick="toggleRead()" id="readbtn">Aa Readability</button>
+  <button onclick="copyForTeacher()">Copy results for my teacher</button>
+  <button onclick="downloadWork()">Download my answers</button>
+  <button onclick="window.print()">Print / Save PDF</button>
+  <button onclick="resetAll()">Clear</button>
+  <button class="primary" onclick="saveNow(true)">Save now</button>
+</div></div>
+
+<script>
+const CN=["Nominative sg","Nominative pl","Accusative sg","Accusative pl","Genitive sg","Genitive pl","Dative sg","Dative pl","Ablative sg","Ablative pl"];
+const GEN=["Masculine","Feminine","Neuter"];
+
+function caseJob(c){return {
+  Nominative:"nominative = the subject (does the verb).",
+  Accusative:"accusative = the object (has the verb done to it), or after in/ad = motion towards.",
+  Genitive:"genitive = 'of' (belonging).",
+  Dative:"dative = 'to / for' (the indirect object).",
+  Ablative:"ablative = 'by / with / from / in' (how or where)."}[c]||"";}
+function whyCase(ans){
+  if(Array.isArray(ans)) return "this ending does more than one job — only the sentence decides. Here it could be: "+ans.join(", ")+".";
+  return caseJob(ans.split(" ")[0]);
+}
+// generic 'why it agrees' from the noun's case/number/gender description and the answer
+function whyAgree(noun,cng,ans){return noun+" is "+cng+" — an adjective copies its noun's case, number and gender → "+ans+".";}
+
+// RECAP of Lesson 2 (cases): [form, gloss, ans]
+const RC=[
+ ["servos","slave","Accusative pl"],["militi","soldier","Dative sg"],
+ ["reginae","queen",["Nominative pl","Genitive sg","Dative sg"]],
+ ["gladio","sword",["Dative sg","Ablative sg"]],["urbem","city","Accusative sg"]
+];
+// Foundations (support): [noun, gloss, cng, options[3], ans]
+const FND=[
+ ["puella","girl","feminine, nominative singular",["bonus","bona","bonum"],"bona"],
+ ["bellum","war","neuter, nominative singular",["longus","longa","longum"],"longum"],
+ ["dominum","master","masculine, accusative singular",["bonus","bonum","bona"],"bonum"],
+ ["feminae","women","feminine, nominative plural",["laeta","laetae","laeti"],"laetae"],
+ ["templa","temples","neuter, nominative plural",["magna","magnae","magnus"],"magna"],
+ ["mons","mountain","masculine, nominative singular",["ingens","ingentem","ingentia"],"ingens"]
+];
+// A match-up (core): [noun, gloss, cng, meaning, options[3], ans]
+const A=[
+ ["puellam","girl","feminine, accusative singular","happy",["laeta","laetam","laetae"],"laetam"],
+ ["templa","temples","neuter, nom/acc plural","big",["magnus","magnae","magna"],"magna"],
+ ["milites","soldiers","masculine, nominative plural","brave",["fortis","fortes","forte"],"fortes"],
+ ["mons","mountain","masculine, nominative singular","huge",["ingens","ingentem","ingentia"],"ingens"],
+ ["bellum","war","neuter, nominative singular","long",["longus","longa","longum"],"longum"],
+ ["feminae","women","feminine, nominative plural","happy",["laeta","laetae","laeti"],"laetae"],
+ ["civem","citizen","accusative singular","sad",["tristis","tristem","triste"],"tristem"],
+ ["pericula","dangers","neuter, nominative plural","great",["magnus","magna","magnae"],"magna"]
+];
+// B rhyming translate (core, self): [phrase, model, accept[]]
+const B=[
+ ["feminae bonae","the good women",["good women"]],
+ ["multa templa","many temples",["many temples"]],
+ ["bellum saevum","a savage war",["savage war","cruel war","fierce war"]],
+ ["servi mali","the bad slaves",["bad slaves","wicked slaves","evil slaves"]]
+];
+// C non-rhyming translate (core, self): [phrase, model, accept[]]
+const C=[
+ ["rex fortis","a brave king",["brave king","strong king"]],
+ ["mater tristis","a sad mother",["sad mother","unhappy mother"]],
+ ["flumen ingens","a huge river",["huge river","enormous river","vast river","big river"]],
+ ["urbs nova","a new city",["new city"]]
+];
+// AS agreement-in-a-sentence (core, sel): [stemHTML(with ___), options[3], ans, why]
+const AS=[
+ ["milites ___ urbem defendebant. <span class='gloss'>&lsquo;brave&rsquo; — describes <b>milites</b> (m. nom. pl.)</span>",["fortis","fortes","fortem"],"fortes","milites is masc nom pl → fortes (3rd-decl adj, nom pl)."],
+ ["rex ___ servos puniebat. <span class='gloss'>&lsquo;savage&rsquo; — describes <b>rex</b> (m. nom. sg.)</span>",["saevus","saeva","saevum"],"saevus","rex is masc nom sg → saevus."],
+ ["pericula ___ nautas terrebant. <span class='gloss'>&lsquo;great&rsquo; — describes <b>pericula</b> (n. nom. pl.)</span>",["magnus","magna","magnae"],"magna","pericula is NEUTER nom pl → magna (the -a is neuter plural)."],
+ ["puer montem ___ timebat. <span class='gloss'>&lsquo;huge&rsquo; — describes <b>montem</b> (m. acc. sg.)</span>",["ingens","ingentem","ingentia"],"ingentem","montem is masc ACC sg → the adjective must also be accusative → ingentem."],
+ ["feminae ___ in templo manebant. <span class='gloss'>&lsquo;sad&rsquo; — describes <b>feminae</b> (f. nom. pl.)</span>",["tristis","tristes","tristem"],"tristes","feminae is fem nom pl → tristes (3rd-decl adj, nom pl)."],
+ ["dominus consilium ___ habebat. <span class='gloss'>&lsquo;new&rsquo; — describes <b>consilium</b> (n. acc. sg.)</span>",["novus","novum","nova"],"novum","consilium is neuter ACC sg → novum."]
+];
+// SF spot & fix (plus, txt auto — corrected ADJECTIVE only): [wrongPhrase, correctAdj, why]
+const SF=[
+ ["puella bonus","bona","puella is feminine nom sg → bona."],
+ ["bellum longa","longum","bellum is NEUTER nom sg → longum (not the feminine -a)."],
+ ["milites fortis","fortes","milites is plural → fortes (3rd-decl adj, nom pl)."],
+ ["pericula magnus","magna","pericula is neuter PLURAL → magna (the -a here is neuter plural)."],
+ ["dominus saeva","saevus","dominus is masculine nom sg → saevus."]
+];
+// MA make it agree (plus, txt auto): [noun, cng, dictAdj, ans, why]
+const MA=[
+ ["mons","masc nom sg","ingens","ingens","3rd-decl adj; masc nom sg = ingens (no change)."],
+ ["pericula","neut nom pl","magnus","magna","neuter plural → -a → magna."],
+ ["puellam","fem acc sg","laetus","laetam","fem acc sg → laetam."],
+ ["milites","masc acc pl","ferox","feroces","3rd-decl adj, acc pl (m) = feroces."],
+ ["consilium","neut nom sg","novus","novum","neuter nom sg → novum."],
+ ["cives","masc/fem nom pl","tristis","tristes","3rd-decl adj, nom pl = tristes."]
+];
+// GD gender detective (plus, sel): [noun, gloss, ans]
+const GD=[
+ ["periculum","danger","Neuter"],["mons","mountain","Masculine"],["puella","girl","Feminine"],
+ ["bellum","war","Neuter"],["dominus","master","Masculine"],["consilium","plan","Neuter"],
+ ["regina","queen","Feminine"],["templum","temple","Neuter"]
+];
+// P exam A3.1–A3.8 re-set (core, self): [phrase, model, accept[], rhyming?]
+const P=[
+ ["feminae laetae","the happy women",["happy women"],true],
+ ["magna pericula","great dangers",["great dangers","big dangers"],true],
+ ["bellum longum","a long war",["long war"],true],
+ ["milites feroces","fierce soldiers",["fierce soldiers"],true],
+ ["puer fortis","a brave boy",["brave boy","strong boy"],false],
+ ["civis tristis","a sad citizen",["sad citizen","unhappy citizen"],false],
+ ["ingens mons","a huge mountain",["huge mountain","enormous mountain","vast mountain","big mountain"],false],
+ ["consilium novum","a new plan",["new plan"],false]
+];
+// EX extra exam-style (plus, self): [phrase, model, accept[]]
+const EX=[
+ ["ferox leo","a fierce lion",["fierce lion"]],
+ ["tristes feminae","sad women",["sad women","unhappy women"]],
+ ["nova templa","new temples",["new temples"]],
+ ["longa bella","long wars",["long wars"]],
+ ["civis fortis","a brave citizen",["brave citizen","strong citizen"]],
+ ["ingentia pericula","huge dangers",["enormous dangers","vast dangers","huge dangers","big dangers"]],
+ ["boni milites","good soldiers",["good soldiers"]],
+ ["urbs pulchra","a beautiful city",["beautiful city"]]
+];
+// CH challenge sentences (stretch, self): [latin, model, accept[]]
+const CH=[
+ ["puella laeta in magno horto cantabat.","the happy girl was singing in the big garden",["happy girl was singing in the big garden","happy girl sang in the big garden"]],
+ ["milites fortes ingentem montem ascenderunt.","the brave soldiers climbed the huge mountain",["brave soldiers climbed the huge mountain","the brave soldiers climbed up the huge mountain"]],
+ ["magna pericula nautas bonos terrebant.","great dangers were frightening the good sailors",["great dangers were frightening the good sailors","great dangers frightened the good sailors","great dangers were terrifying the good sailors","big dangers were frightening the good sailors"]],
+ ["rex saevus consilium novum habebat.","the savage king had a new plan",["savage king had a new plan","cruel king had a new plan","fierce king had a new plan"]]
+];
+// Retrieval (tomorrow, self): [phrase, model, accept[]]
+const R=[
+ ["ingens mons","a huge mountain",["huge mountain","enormous mountain","vast mountain"]],
+ ["magna pericula","great dangers",["great dangers","big dangers"]],
+ ["civis tristis","a sad citizen",["sad citizen","unhappy citizen"]],
+ ["bellum longum","a long war",["long war"]],
+ ["milites feroces","fierce soldiers",["fierce soldiers"]],
+ ["puer fortis","a brave boy",["brave boy","strong boy"]]
+];
+
+/* TIERS: which sections count to the headline Core score */
+const CORE=["secA","secAS","secB","secC","secP"];
+
+/* ENGINE */
+let KEY="y10_latin_lesson3_v1";              /* namespaced per pupil after sign-in (cloud sync) */
+const KEY_BASE="y10_latin_lesson3_v1";
+let STATE={};
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}}
+let saveT;
+function saveNow(flash){collect();localStorage.setItem(KEY,JSON.stringify(STATE));mirrorToCloud();
+  const s=document.getElementById('savestatus');s.textContent="saved ✓";
+  if(flash){s.textContent="saved ✓ just now";setTimeout(()=>s.textContent="saved ✓",1500);}}
+function queueSave(){document.getElementById('savestatus').textContent="saving…";clearTimeout(saveT);saveT=setTimeout(()=>saveNow(false),500);}
+function norm(s){return(s||"").toLowerCase().replace(/[’']/g,"'").replace(/[().,;!]/g,"").replace(/\s+/g," ").trim();}
+function accepts(val,acc){const n=norm(val);if(!n)return false;return acc.some(a=>{a=norm(a);return n===a||n.includes(a);});}
+function exact(val,arr){const n=norm(val);return arr.some(a=>norm(a)===n);}
+function isObjective(x){return x.kind==="sel"||x.kind==="txt"||x.kind==="atrans";}
+
+const Q=[];
+function rowHTML(num,stemHTML,control,id,self){
+  const mk=self
+    ? `<span class="mark" id="${id}_mk"><button class="tick" onclick="setMark('${id}',1)">✓</button><button class="cross" onclick="setMark('${id}',0)">✗</button></span>`
+    : `<span class="mark" id="${id}_mk"></span>`;
+  return `<div class="q" id="${id}_row"><span class="num">${num}</span><span class="stem">${stemHTML} ${control}
+    <span class="model" id="${id}_m"></span><div class="why" id="${id}_w"></div></span>${mk}</div>`;
+}
+function selCtrl(id,opts){return `<select class="ans" id="${id}_i" onchange="queueSave()"><option value=""></option>${opts.map(t=>`<option>${t}</option>`).join("")}</select>`;}
+function txtCtrl(id){return `<input class="ans" id="${id}_i" oninput="queueSave()">`;}
+
+function render(){
+  let h;
+  // Recap (cases)
+  h="";RC.forEach((it,i)=>{const id="RC"+i;const star=Array.isArray(it[2])?" ★":"";
+    Q.push({id,sec:"secRC",tier:"recap",kind:"sel",ans:it[2],why:whyCase(it[2])});
+    h+=rowHTML(i+1,`<b>${it[0]}</b>${star}<span class="gloss">(${it[1]})</span>`,selCtrl(id,CN),id,false);});
+  document.querySelector("#secRC").innerHTML=h;
+  // Foundations (sel from 3 options)
+  h="";FND.forEach((it,i)=>{const id="FND"+i;
+    Q.push({id,sec:"secFND",tier:"support",kind:"sel",ans:it[4],why:whyAgree(it[0],it[2],it[4])});
+    h+=rowHTML(i+1,`<b>${it[0]}</b><span class="gloss">(${it[1]} — ${it[2]})</span> →`,selCtrl(id,it[3]),id,false);});
+  document.querySelector("#secFND").innerHTML=h;
+  // A match-up
+  h="";A.forEach((it,i)=>{const id="A"+i;
+    Q.push({id,sec:"secA",tier:"core",kind:"sel",ans:it[5],why:whyAgree(it[0],it[2],it[5])});
+    h+=rowHTML(i+1,`<b>${it[0]}</b><span class="gloss">(${it[1]} — ${it[2]})</span> + &lsquo;${it[3]}&rsquo; →`,selCtrl(id,it[4]),id,false);});
+  document.querySelector("#secA .qlist").innerHTML=h;
+  // B look-alike (auto-marked)
+  h="";B.forEach((it,i)=>{const id="B"+i;Q.push({id,sec:"secB",tier:"core",kind:"atrans",accept:it[2],model:it[1],why:"agree by case, number & gender, then translate."});
+    h+=rowHTML(i+1,`<b style="font-size:17px">${it[0]}</b> =`,txtCtrl(id),id,false);});
+  document.querySelector("#secB .qlist").innerHTML=h;
+  // C non-rhyming (auto-marked)
+  h="";C.forEach((it,i)=>{const id="C"+i;Q.push({id,sec:"secC",tier:"core",kind:"atrans",accept:it[2],model:it[1],why:"they don't rhyme, but they agree — translate accordingly."});
+    h+=rowHTML(i+1,`<b style="font-size:17px">${it[0]}</b> =`,txtCtrl(id),id,false);});
+  document.querySelector("#secC .qlist").innerHTML=h;
+  // AS agreement in a sentence (core, sel — objective)
+  h="";AS.forEach((it,i)=>{const id="AS"+i;Q.push({id,sec:"secAS",tier:"core",kind:"sel",ans:it[2],why:it[3]});
+    h+=rowHTML(i+1,`<span style="font-size:16px">${it[0]}</span>`,selCtrl(id,it[1]),id,false);});
+  document.querySelector("#secAS .qlist").innerHTML=h;
+  // SF spot & fix (txt auto — corrected adjective)
+  h="";SF.forEach((it,i)=>{const id="SF"+i;
+    Q.push({id,sec:"secSF",tier:"plus",kind:"txt",accept:[it[1]],model:it[1],why:it[2]});
+    h+=rowHTML(i+1,`<b style="color:#9a3b3b;text-decoration:underline;text-decoration-style:wavy;text-decoration-color:#c00;text-underline-offset:3px">${it[0]}</b> &nbsp; correct adjective →`,txtCtrl(id),id,false);});
+  document.querySelector("#secSF .qlist").innerHTML=h;
+  // MA make it agree (txt auto)
+  h="";MA.forEach((it,i)=>{const id="MA"+i;
+    Q.push({id,sec:"secMA",tier:"plus",kind:"txt",accept:[it[3]],model:it[3],why:it[4]});
+    h+=rowHTML(i+1,`<b>${it[0]}</b> <span class="gloss">(${it[1]})</span> + <b>${it[2]}</b> →`,txtCtrl(id),id,false);});
+  document.querySelector("#secMA .qlist").innerHTML=h;
+  // GD gender (sel)
+  h="";GD.forEach((it,i)=>{const id="GD"+i;
+    Q.push({id,sec:"secGD",tier:"plus",kind:"sel",ans:it[2],why:it[0]+" is "+it[2].toLowerCase()+"."});
+    h+=rowHTML(i+1,`<b>${it[0]}</b><span class="gloss">(${it[1]})</span>`,selCtrl(id,GEN),id,false);});
+  document.querySelector("#secGD .qlist").innerHTML=h;
+  // P exam A3 (auto-marked)
+  h="";P.forEach((it,i)=>{const id="P"+i;Q.push({id,sec:"secP",tier:"core",kind:"atrans",accept:it[2],model:it[1],why:"copy the model into your book if you were marked wrong."});
+    h+=rowHTML("A3."+(i+1),`<b style="font-size:17px">${it[0]}</b>${it[3]?"":" <span class='gloss'>(non-rhyming)</span>"} =`,txtCtrl(id),id,false);});
+  document.querySelector("#secP .qlist").innerHTML=h;
+  // EX extra (auto-marked)
+  h="";EX.forEach((it,i)=>{const id="EX"+i;Q.push({id,sec:"secEX",tier:"plus",kind:"atrans",accept:it[2],model:it[1]});
+    h+=rowHTML(i+1,`<b style="font-size:17px">${it[0]}</b> =`,txtCtrl(id),id,false);});
+  document.querySelector("#secEX .qlist").innerHTML=h;
+  // CH challenge (auto-marked)
+  h="";CH.forEach((it,i)=>{const id="CH"+i;Q.push({id,sec:"secCH",tier:"stretch",kind:"atrans",accept:it[2],model:it[1]});
+    h+=rowHTML(i+1,`<span style="font-size:17px">${it[0]}</span><br>`,txtCtrl(id),id,false);});
+  document.querySelector("#secCH").innerHTML=h;
+  // Retrieval (auto-marked)
+  h="";R.forEach((it,i)=>{const id="R"+i;Q.push({id,sec:"secR",tier:"retrieval",kind:"atrans",accept:it[2],model:it[1]});
+    h+=rowHTML(i+1,`<b style="font-size:17px">${it[0]}</b> =`,txtCtrl(id),id,false);});
+  document.querySelector("#secR").innerHTML=h;
+  restore();updateScore();
+}
+
+function q(id){return Q.find(x=>x.id===id);}
+function sectionComplete(sec){let ok=true;
+  Q.filter(x=>x.sec===sec).forEach(x=>{const i=document.getElementById(x.id+"_i");
+    if(i){const empty=!i.value.trim();i.classList.toggle("need",empty);if(empty)ok=false;}});return ok;}
+function checkSec(sec){
+  if(STATE.revealed&&STATE.revealed.includes(sec))return; // already checked — locked, one attempt only
+  if(!sectionComplete(sec)){alert("Answer every question in this part before you check it. You only get one go, so check your answers first.");return;}
+  if(!confirm("Check and LOCK this part? You can't change your answers afterwards — do your corrections in your exercise book.")) return;
+  STATE.revealed=STATE.revealed||[];if(!STATE.revealed.includes(sec))STATE.revealed.push(sec);
+  if(sec==="secR"&&!STATE.rdone){STATE.rdone=new Date().toLocaleDateString();}
+  revealSec(sec);saveNow(false);updateScore();
+}
+function lockSection(sec){
+  Q.filter(x=>x.sec===sec).forEach(x=>{const i=document.getElementById(x.id+"_i");if(i)i.disabled=true;});
+  const btn=document.querySelector('button[data-check="'+sec+'"]');
+  if(btn){btn.disabled=true;btn.classList.add("locked");btn.textContent="Checked ✓ — locked";}
+}
+function revealSec(sec){
+  STATE.auto=STATE.auto||{};
+  Q.filter(x=>x.sec===sec).forEach(x=>{
+    const row=document.getElementById(x.id+"_row"),inp=document.getElementById(x.id+"_i"),
+      m=document.getElementById(x.id+"_m"),w=document.getElementById(x.id+"_w"),mk=document.getElementById(x.id+"_mk");
+    let auto,model;
+    if(x.kind==="sel"){const v=inp?inp.value:"";auto=Array.isArray(x.ans)?x.ans.includes(v):v===x.ans;model=Array.isArray(x.ans)?x.ans.join(" or "):x.ans;}
+    else if(x.kind==="txt"){auto=exact(inp?inp.value:"",x.accept);model=x.model;}
+    else{auto=accepts(inp?inp.value:"",x.accept);model=x.model;}
+    STATE.auto[x.id]=auto;
+    if(m)m.innerHTML=" &nbsp;&rarr; "+model;
+    if(w&&x.why)w.textContent="why: "+x.why;
+    if(row){row.classList.add("revealed");row.classList.toggle("ok",auto===true);row.classList.toggle("no",auto===false);}
+    if(mk){
+      if(isObjective(x)){mk.innerHTML='<span class="verdict '+(auto?'y':'n')+'">'+(auto?'✓':'✗')+'</span>';}
+      else{if(!(STATE.marks&&STATE.marks[x.id]!==undefined))setMark(x.id,auto?1:0,true);paintMark(x.id);}
+    }
+  });
+  lockSection(sec);
+  if(sec==="secR"&&STATE.rdone)document.getElementById("rdate").textContent="recall done: "+STATE.rdone;
+}
+function setMark(id,val,silent){const x=q(id);if(x&&isObjective(x))return;
+  STATE.marks=STATE.marks||{};STATE.marks[id]=val;paintMark(id);if(!silent){updateScore();queueSave();}}
+function paintMark(id){const mk=document.getElementById(id+"_mk");if(!mk)return;
+  const t=mk.querySelector(".tick"),c=mk.querySelector(".cross");if(!t||!c)return;
+  const v=STATE.marks&&STATE.marks[id];t.classList.toggle("on",v===1);c.classList.toggle("on",v===0);}
+function scored(x){return isObjective(x)?(STATE.auto&&STATE.auto[x.id]===true):(STATE.marks&&STATE.marks[x.id]===1);}
+function updateScore(){
+  let coreGot=0,coreTot=0,secGot={},secTot={};
+  Q.forEach(x=>{secTot[x.sec]=(secTot[x.sec]||0)+1;const s=scored(x);if(s)secGot[x.sec]=(secGot[x.sec]||0)+1;
+    if(x.tier==="core"){coreTot++;if(s)coreGot++;}});
+  const pct=coreTot?Math.round(100*coreGot/coreTot):0;
+  document.getElementById("scorepill").textContent="Core "+coreGot+" / "+coreTot+" ("+pct+"%)";
+  document.getElementById("grandtotal").textContent="Core "+coreGot+" / "+coreTot+" ("+pct+"%)";
+  const ready=document.getElementById("ready");
+  if(ready){const ok=coreTot>0&&pct>=70;
+    ready.className="readybadge "+(ok?"yes":"no");
+    ready.textContent=ok?"✓ Ready for Lesson 4":"keep going";}
+  document.querySelectorAll("[data-tot]").forEach(el=>{const s=el.getAttribute("data-tot");el.textContent=(secGot[s]||0)+" / "+(secTot[s]||0);});
+}
+
+/* readability cycle: 0 normal · 1 easy-read (plain font) · 2 large */
+let READMODE=0;
+function applyRead(){document.body.classList.toggle("plain",READMODE>=1);document.body.classList.toggle("big",READMODE>=2);
+  const b=document.getElementById("readbtn");if(b)b.textContent=["Aa Readability","Aa Easy-read","Aa Large text"][READMODE];}
+function toggleRead(){READMODE=(READMODE+1)%3;applyRead();STATE.read=READMODE;queueSave();}
+
+function collect(){
+  STATE.name=val("pupilName");STATE.reflect=val("reflect");
+  STATE.copy={};document.querySelectorAll("[data-copy]").forEach(c=>STATE.copy[c.getAttribute("data-copy")]=c.checked);
+  const r=document.querySelector('input[name=rag]:checked');STATE.rag=r?r.value:STATE.rag||"";
+  STATE.inputs={};Q.forEach(x=>{const i=document.getElementById(x.id+"_i");if(i)STATE.inputs[x.id]=i.value;});
+  STATE.read=READMODE;
+}
+function restore(){
+  if(STATE.read){READMODE=STATE.read;applyRead();}
+  if(STATE.name)setVal("pupilName",STATE.name);if(STATE.reflect)setVal("reflect",STATE.reflect);
+  if(STATE.copy)document.querySelectorAll("[data-copy]").forEach(c=>{if(STATE.copy[c.getAttribute("data-copy")])c.checked=true;});
+  if(STATE.rag){const el=document.querySelector('input[name=rag][value="'+STATE.rag+'"]');if(el){el.checked=true;markRag();}}
+  if(STATE.inputs)Q.forEach(x=>{const i=document.getElementById(x.id+"_i");if(i&&STATE.inputs[x.id]!==undefined)i.value=STATE.inputs[x.id];});
+  if(STATE.revealed)STATE.revealed.forEach(sec=>revealSec(sec));
+  if(STATE.marks)Object.keys(STATE.marks).forEach(id=>paintMark(id));
+}
+const val=id=>{const e=document.getElementById(id);return e?e.value:"";};
+const setVal=(id,v)=>{const e=document.getElementById(id);if(e)e.value=v;};
+function markRag(){document.querySelectorAll('#rag label').forEach(l=>l.classList.remove('sel'));
+  const r=document.querySelector('input[name=rag]:checked');if(r)r.closest('label').classList.add('sel');}
+
+function summary(){
+  collect();let coreGot=0,coreTot=0;const secLine={};
+  Q.forEach(x=>{const s=scored(x);if(x.tier==="core"){coreTot++;if(s)coreGot++;}
+    secLine[x.sec]=secLine[x.sec]||{g:0,t:0};secLine[x.sec].t++;if(s)secLine[x.sec].g++;});
+  const nm={secRC:"Recap(cases)",secFND:"Foundations",secA:"A Match",secAS:"In-sentence",secB:"B Look-alike",secC:"C Non-rhyming",secSF:"Spot&fix",secMA:"Make-agree",secGD:"Gender",secP:"A3 exam",secEX:"Extra",secCH:"Challenge",secR:"Recall"};
+  let t="Y10 Latin · Lesson 3 (Making Words Agree) — "+(STATE.name||"(no name)")+"\n";
+  t+="CORE score: "+coreGot+" / "+coreTot+"   |   A3 exam target 6/8: "+(secLine.secP?secLine.secP.g+"/"+secLine.secP.t:"-")+"\n";
+  t+="Confidence (RAG): "+(STATE.rag||"-")+"   |   Recall (day 2): "+(STATE.rdone||"not yet")+"\n";
+  t+="By section: "+Object.keys(secLine).map(s=>(nm[s]||s)+" "+secLine[s].g+"/"+secLine[s].t).join(" · ")+"\n";
+  t+="Revise next: "+(STATE.reflect||"")+"\n";
+  t+="Corrections: done in exercise book.\n";
+  return t;
+}
+function copyForTeacher(){const t=summary();
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>alert("Copied! Paste it into Teams or OneNote for your teacher."),()=>prompt("Copy this for your teacher:",t));}
+  else prompt("Copy this for your teacher:",t);}
+function downloadWork(){collect();let t=summary()+"\n--- all answers ---\n";
+  Q.forEach(x=>{const a=(STATE.inputs&&STATE.inputs[x.id])||"";const m=scored(x);t+=x.id+": "+a+"  ["+(m?"✓":"✗")+"]\n";});
+  const blob=new Blob([t],{type:"text/plain"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="Latin_Lesson3_"+((STATE.name||"work").replace(/\s+/g,"_"))+".txt";a.click();}
+function resetAll(){if(!confirm("Clear all your answers on this device?"))return;localStorage.removeItem(KEY);STATE={};location.reload();}
+
+document.addEventListener("click",e=>{const b=e.target.closest("[data-check]");if(b)checkSec(b.getAttribute("data-check"));});
+document.addEventListener("change",e=>{if(e.target.name==="rag"){markRag();queueSave();}});
+document.addEventListener("input",e=>{if(e.target.classList&&e.target.classList.contains("ans"))e.target.classList.remove("need");});
+document.getElementById("pupilName").addEventListener("input",queueSave);
+document.getElementById("reflect").addEventListener("input",queueSave);
+document.querySelectorAll("[data-copy]").forEach(c=>c.addEventListener("change",queueSave));
+window.addEventListener("beforeunload",()=>saveNow(false));
+
+/* ====================================================================
+   CLOUD SYNC LAYER — class code + candidate number, no password.
+   Mirrors each pupil's work to the class store (Cloudflare Worker + KV)
+   so it follows them to any device, and the Year 10 Intervention
+   Teacher Tracker can collect every pupil's score. Same store as the
+   Vestigia A-Level tools.
+   ==================================================================== */
+const CLOUD = { endpoint:"https://vestigia-store.mrbeasley930.workers.dev", book:"y10int-l3" };
+const LESSON = { id:"L3", title:"Making Words Agree" };
+let IDENTITY = null;
+
+function userKey(){ return IDENTITY ? (IDENTITY.cls+"::"+IDENTITY.cand) : "anon"; }
+function fullKey(){ return CLOUD.book+"::"+userKey(); }
+
+const CloudStore = {
+  async pull(){
+    if(!CLOUD.endpoint) return null;
+    try{ const r=await fetch(CLOUD.endpoint+"?key="+encodeURIComponent(fullKey()),{method:"GET"});
+      if(!r.ok) return null; const j=await r.json(); return j&&j.data?j.data:null;
+    }catch(e){ console.warn("cloud pull failed; this device only.",e); return null; }
+  },
+  async push(blob){
+    if(!CLOUD.endpoint||!IDENTITY) return false;
+    try{ const r=await fetch(CLOUD.endpoint,{method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({key:fullKey(),cls:IDENTITY.cls,cand:IDENTITY.cand,book:CLOUD.book,
+                             data:blob,savedAt:new Date().toISOString()})});
+      return r.ok;
+    }catch(e){ console.warn("cloud push failed; kept on this device.",e); return false; }
+  }
+};
+
+function cloudSummary(){
+  let coreGot=0,coreTot=0; const sec={};
+  try{ Q.forEach(x=>{ const s=scored(x);
+    if(x.tier==="core"){ coreTot++; if(s)coreGot++; }
+    sec[x.sec]=sec[x.sec]||{g:0,t:0}; sec[x.sec].t++; if(s)sec[x.sec].g++; }); }catch(e){}
+  let txt=""; try{ txt=summary(); }catch(e){}
+  return { name:(STATE.name||""), lesson:LESSON.id, title:LESSON.title,
+           coreGot:coreGot, coreTot:coreTot, rag:(STATE.rag||""), recall:(STATE.rdone||""),
+           reflect:(STATE.reflect||""), sections:sec, text:txt,
+           savedAt:new Date().toISOString(), state:STATE };
+}
+
+let _mirrorTimer=null;
+function mirrorToCloud(){
+  if(!IDENTITY) return;
+  setSync("saving"); clearTimeout(_mirrorTimer);
+  _mirrorTimer=setTimeout(async()=>{
+    if(!CLOUD.endpoint){ setSync("device"); return; }
+    const ok=await CloudStore.push(cloudSummary());
+    setSync(ok?"cloud":"offline");
+  },600);
+}
+function setSync(state){
+  const el=document.getElementById('savestatus'); if(!el) return;
+  const map={ saving:["saving…","#ffffff"], cloud:["✓ saved to class store","#bff0c8"],
+    device:["✓ saved on this device","#bff0c8"], offline:["saved here — will sync when online","#ffe1b0"] };
+  const m=map[state]||map.device; el.textContent=m[0]; el.style.color=m[1];
+}
+
+/* ---------- sign-in gate ---------- */
+function showGate(){
+  const ov=document.createElement('div'); ov.id='y10-gate';
+  ov.style.cssText="position:fixed;inset:0;z-index:9999;background:rgba(15,25,45,.94);display:flex;align-items:center;justify-content:center;padding:20px;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;";
+  ov.innerHTML=
+    '<div style="max-width:430px;width:100%;background:#fff;border-top:8px solid #C9A227;border-radius:14px;padding:26px 26px 22px;box-shadow:0 18px 50px rgba(0,0,0,.4);">'
+    +'<div style="font-size:13px;letter-spacing:1px;color:#2E75B6;font-weight:700;">YEAR 10 LATIN · INTERVENTION</div>'
+    +'<div style="font-size:22px;color:#1F3864;font-weight:800;margin:2px 0 4px;">Making Words Agree</div>'
+    +'<div style="font-size:13px;color:#667;margin-bottom:16px;">Sign in so your work saves and follows you to any computer.</div>'
+    +'<label style="font-size:13px;color:#1F3864;font-weight:700;">Class code</label>'
+    +'<input id="g-cls" autocomplete="off" placeholder="e.g. 10LAT-A" style="width:100%;box-sizing:border-box;margin:5px 0 12px;padding:11px;border-radius:8px;border:1px solid #c5d0e0;font-size:15px;">'
+    +'<label style="font-size:13px;color:#1F3864;font-weight:700;">Your name</label>'
+    +'<input id="g-cand" autocomplete="off" placeholder="e.g. Marcus" style="width:100%;box-sizing:border-box;margin:5px 0 4px;padding:11px;border-radius:8px;border:1px solid #c5d0e0;font-size:15px;">'
+    +'<div id="g-err" style="color:#c00;font-size:12.5px;min-height:17px;margin:3px 0 6px;"></div>'
+    +'<button id="g-go" style="width:100%;padding:12px;border:0;border-radius:8px;background:#1F3864;color:#fff;font-weight:700;font-size:15px;cursor:pointer;">Start my work</button>'
+    +'<div style="font-size:11.5px;color:#7e93a3;margin-top:13px;line-height:1.5;">Enter your <b>name</b> (or exam candidate number). Your class code comes from Mr Beasley. Type your name in the bar once you are in.</div>'
+    +'</div>';
+  document.body.appendChild(ov);
+  document.getElementById('g-go').addEventListener('click',signIn);
+  ov.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); signIn(); } });
+  document.getElementById('g-cls').focus();
+}
+
+async function signIn(){
+  const cls=(document.getElementById('g-cls').value||'').trim().toUpperCase();
+  const cand=(document.getElementById('g-cand').value||'').trim();
+  const err=document.getElementById('g-err');
+  if(!cls){ err.textContent="Enter your class code."; return; }
+  if(!/^.{2,40}$/.test(cand)){ err.textContent="Please enter your name (2-40 characters)."; return; }
+  IDENTITY={cls:cls,cand:cand};
+  KEY=KEY_BASE+"_"+cls+"_"+cand;
+  const go=document.getElementById('g-go'); if(go) go.textContent="Loading…";
+  const remote=await CloudStore.pull();
+  if(remote&&remote.state){ try{ localStorage.setItem(KEY,JSON.stringify(remote.state)); }catch(e){} }
+  STATE=load();
+  const g=document.getElementById('y10-gate'); if(g) g.remove();
+  injectIdentityBar();
+  render();
+  setSync(CLOUD.endpoint?(remote?"cloud":"offline"):"device");
+}
+function signOut(){ IDENTITY=null; location.reload(); }
+
+function injectIdentityBar(){
+  const note=document.querySelector('.namebar .inner .save');
+  if(note){ note.innerHTML='Signed in: <b>'+IDENTITY.cls+' · '+IDENTITY.cand+'</b> &nbsp;'
+    +'<a href="#" onclick="signOut();return false;" style="color:#cfe0f5;">switch user</a>'; }
+}
+
+function bootIntervention(){ showGate(); }
+
+bootIntervention();
+</script>
+</body>
+</html>
